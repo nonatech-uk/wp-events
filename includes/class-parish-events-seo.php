@@ -80,15 +80,25 @@ class Parish_Events_SEO {
             return $title;
         }
         $label = $this->date_label($post);
-        $name  = get_the_title($post);
-        if (!$label || $name === '' || strpos($title, $label) !== false) {
+        if (!$label || strpos($title, $label) !== false) {
             return $title;
         }
-        // Insert the date right after the event name, ahead of the site-name suffix.
-        $pos = strpos($title, $name);
+        // Yoast uses the raw post title, but get_the_title() texturizes it
+        // (" - " becomes an en dash), so try both forms.
+        $pos = false;
+        $candidates = array(
+            $post->post_title,
+            html_entity_decode(get_the_title($post), ENT_QUOTES, 'UTF-8'),
+        );
+        foreach ($candidates as $name) {
+            if ($name !== '' && ($pos = strpos($title, $name)) !== false) {
+                break;
+            }
+        }
         if ($pos === false) {
             return $title;
         }
+        // Insert the date right after the event name, ahead of the site-name suffix.
         $insert = ' – ' . $label;
         return substr($title, 0, $pos + strlen($name)) . $insert . substr($title, $pos + strlen($name));
     }
