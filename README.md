@@ -11,6 +11,7 @@ A WordPress plugin for managing parish events with calendar display, recurring e
 - **Multiple Views** - List view, calendar view, and next event widget
 - **iCal Feed** - Subscribe to events in Outlook, Google Calendar, Apple Calendar
 - **Meilisearch Integration** - Events indexed for site-wide search
+- **SEO (Yoast)** - Dated titles, auto meta descriptions and schema.org Event JSON-LD on single events
 
 ## Installation
 
